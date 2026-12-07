@@ -118,7 +118,7 @@ export function WorkIndex({ projects }: WorkIndexProps) {
       {/* Featured project (only in the unfiltered view) */}
       {featured ? (
         <motion.article
-          layout={reduce ? undefined : "layout"}
+          layout={!reduce}
           className="group mt-10"
         >
           <Link href={`/work/${featured.slug}`} className="block">
@@ -162,7 +162,7 @@ export function WorkIndex({ projects }: WorkIndexProps) {
           <AnimatePresence mode="popLayout" initial={false}>
             {rest.map((project, i) => (
               <motion.article
-                layout={reduce ? undefined : "layout"}
+                layout={!reduce}
                 key={project.slug}
                 initial={reduce ? false : { opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}

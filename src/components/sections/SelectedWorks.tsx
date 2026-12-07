@@ -55,6 +55,7 @@ export function SelectedWorks({ projects }: { projects: Project[] }) {
         <div className="flex flex-col gap-20 md:gap-28">
           {featured.map((project, i) => {
             const flip = i % 2 === 1;
+            const projectIndex = projects.indexOf(project);
 
             // Parent orchestrates children only when motion is welcome.
             const metaParent = reduce
@@ -67,7 +68,7 @@ export function SelectedWorks({ projects }: { projects: Project[] }) {
                 };
 
             return (
-              <article key={project.slug} className="group">
+              <article key={`${project.slug}-${projectIndex}`} className="group">
                 <Link href={`/work/${project.slug}`} className="block">
                   <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
                     {/* Cover — cinematic curtain reveal + scroll parallax */}

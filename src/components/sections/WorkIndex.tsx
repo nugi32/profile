@@ -163,7 +163,7 @@ export function WorkIndex({ projects }: WorkIndexProps) {
             {rest.map((project, i) => (
               <motion.article
                 layout={!reduce}
-                key={project.slug}
+                key={`${project.slug}-${projects.indexOf(project)}`}
                 initial={reduce ? false : { opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={reduce ? undefined : { opacity: 0, scale: 0.98 }}

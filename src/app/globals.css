@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+/* Class-based dark mode, driven by next-themes (adds .dark to <html>). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+   NUGLAB design tokens
+   Neutral foundation + Electric Blue accent (#3987FF), used sparingly.
+--------------------------------------------------------------------------- */
+:root {
+  --bg: #f3f4f6;
+  --surface: #ffffff;
+  --elevated: #eaedf2;
+  --line: #dfe3e9;
+  --ink: #151922;
+  --muted: #697383;
+  --accent: #3987ff;
+  --accent-soft: rgba(57, 135, 255, 0.1);
+  --grid-line: rgba(21, 25, 34, 0.05);
+  --plate: #171a20;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #111318;
+  --surface: #1b1f27;
+  --elevated: #252a33;
+  --line: #303642;
+  --ink: #f2f4f7;
+  --muted: #a1a9b7;
+  --accent: #3987ff;
+  --accent-soft: rgba(57, 135, 255, 0.14);
+  --grid-line: rgba(242, 244, 247, 0.04);
+  --plate: #15181f;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-plate: var(--plate);
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", monospace;
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+/* ---------------------------------------------------------------------------
+   Fixed backdrop layers: faint editorial grid + atmospheric vignette + noise
+--------------------------------------------------------------------------- */
+.backdrop-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+.backdrop-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.dark .backdrop-vignette {
+  background: radial-gradient(90% 55% at 72% -8%, rgba(57, 135, 255, 0.08), transparent 62%),
+    radial-gradient(60% 50% at 8% 108%, rgba(57, 135, 255, 0.04), transparent 60%);
+}
+
+.backdrop-noise {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------------------------------------------------------------------------
+   Composite utilities
+--------------------------------------------------------------------------- */
+@layer components {
+  /* Page container: max 1440px, generous side margins. */
+  .container-x {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12;
+  }
+
+  /* Small monospace metadata label (eyebrows, section indices, captions). */
+  .mono-label {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-muted;
+  }
+
+  /* Outlined display text (hero second line). */
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--ink);
+  }
+
+  /* Thin hairline used between editorial blocks. */
+  .hairline {
+    @apply border-t border-line;
+  }
+
+  /* Underline that draws in on hover for nav / inline links. */
+  .link-underline {
+    @apply relative after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:after:scale-x-100;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Ambient breathing glow (contact section, dark theme).
+   Wrapped in prefers-reduced-motion so it never runs for those users.
+--------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .glow-breathe {
+    animation: glow-breathe 8s ease-in-out infinite;
+  }
+
+  @keyframes glow-breathe {
+    0%,
+    100% {
+      opacity: 0.55;
+      transform: translateX(-50%) scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: translateX(-50%) scale(1.06);
+    }
+  }
+}

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Research — Market Behavior — cover art">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#3987ff" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#3987ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="#15181f"/>
+  <g stroke="#f2f4f7" stroke-opacity="0.04">
+    <line x1="140" y1="0" x2="140" y2="900"/><line x1="380" y1="0" x2="380" y2="900"/>
+    <line x1="620" y1="0" x2="620" y2="900"/><line x1="860" y1="0" x2="860" y2="900"/>
+    <line x1="1100" y1="0" x2="1100" y2="900"/><line x1="1340" y1="0" x2="1340" y2="900"/>
+    <line x1="0" y1="170" x2="1600" y2="170"/><line x1="0" y1="370" x2="1600" y2="370"/>
+    <line x1="0" y1="570" x2="1600" y2="570"/><line x1="0" y1="770" x2="1600" y2="770"/>
+  </g>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+
+  <!-- layered waveforms: regimes -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M 120 450 C 240 330, 340 330, 460 450 S 680 570, 800 450 S 1020 330, 1140 450 S 1360 570, 1480 450"
+          stroke="#3987ff" stroke-opacity="0.85" stroke-width="3"/>
+    <path d="M 120 510 C 260 460, 380 470, 520 510 S 800 550, 940 510 S 1240 460, 1480 505"
+          stroke="#8b93a2" stroke-opacity="0.6" stroke-width="2"/>
+    <path d="M 120 400 C 280 370, 420 380, 580 400 S 900 430, 1060 400 S 1340 370, 1480 395"
+          stroke="#8b93a2" stroke-opacity="0.4" stroke-width="1.6"/>
+    <path d="M 120 560 C 300 545, 460 555, 640 560 S 980 575, 1160 560 S 1380 545, 1480 555"
+          stroke="#e8eefc" stroke-opacity="0.35" stroke-width="1.4"/>
+  </g>
+
+  <!-- regime markers -->
+  <g stroke="#a1a9b7" stroke-opacity="0.5" stroke-width="1.4" stroke-dasharray="4 8">
+    <line x1="460" y1="220" x2="460" y2="700"/>
+    <line x1="800" y1="220" x2="800" y2="700"/>
+    <line x1="1140" y1="220" x2="1140" y2="700"/>
+  </g>
+  <g fill="#a1a9b7" font-family="ui-monospace, monospace" font-size="15" letter-spacing="3" opacity="0.7">
+    <text x="475" y="250">REGIME A</text>
+    <text x="815" y="250">REGIME B</text>
+    <text x="1155" y="250">REGIME C</text>
+  </g>
+  <circle cx="800" cy="450" r="8" fill="#3987ff"/>
+  <circle cx="460" cy="378" r="5" fill="#e8eefc"/>
+  <circle cx="1140" cy="522" r="5" fill="#e8eefc"/>
+
+  <g stroke="#a1a9b7" stroke-opacity="0.45" stroke-width="2" fill="none">
+    <path d="M56 56 v22 M56 56 h22"/>
+    <path d="M1544 56 v22 M1544 56 h-22"/>
+    <path d="M56 844 v-22 M56 844 h22"/>
+    <path d="M1544 844 v-22 M1544 844 h-22"/>
+  </g>
+  <text x="76" y="830" fill="#e8eefc" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="30" letter-spacing="10">NUGLAB.</text>
+  <text x="1524" y="830" text-anchor="end" fill="#a1a9b7" font-family="ui-monospace, monospace" font-size="22" letter-spacing="6">MARKET BEHAVIOR · R·02</text>
+</svg>

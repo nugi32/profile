@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Research — Format Reference — cover art">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#3987ff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#3987ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="#15181f"/>
+  <g stroke="#f2f4f7" stroke-opacity="0.04">
+    <line x1="120" y1="0" x2="120" y2="900"/><line x1="360" y1="0" x2="360" y2="900"/>
+    <line x1="600" y1="0" x2="600" y2="900"/><line x1="840" y1="0" x2="840" y2="900"/>
+    <line x1="1080" y1="0" x2="1080" y2="900"/><line x1="1320" y1="0" x2="1320" y2="900"/>
+    <line x1="0" y1="180" x2="1600" y2="180"/><line x1="0" y1="380" x2="1600" y2="380"/>
+    <line x1="0" y1="580" x2="1600" y2="580"/><line x1="0" y1="780" x2="1600" y2="780"/>
+  </g>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+
+  <!-- editorial page skeleton: structure of an entry -->
+  <g fill="#1b1f27" stroke="#303642" stroke-width="1.6">
+    <rect x="520" y="180" width="560" height="90" rx="4"/>
+    <rect x="520" y="300" width="560" height="56" rx="4"/>
+    <rect x="520" y="386" width="560" height="56" rx="4"/>
+    <rect x="520" y="472" width="360" height="56" rx="4"/>
+    <rect x="520" y="588" width="560" height="150" rx="4"/>
+  </g>
+  <g fill="#3987ff" fill-opacity="0.7">
+    <rect x="548" y="214" width="200" height="8" rx="2"/>
+    <rect x="548" y="322" width="380" height="6" rx="2" fill-opacity="0.4"/>
+    <rect x="548" y="408" width="420" height="6" rx="2" fill-opacity="0.4"/>
+    <rect x="548" y="494" width="240" height="6" rx="2" fill-opacity="0.4"/>
+    <rect x="548" y="620" width="300" height="6" rx="2"/>
+    <rect x="548" y="640" width="380" height="6" rx="2" fill-opacity="0.4"/>
+    <rect x="548" y="660" width="340" height="6" rx="2" fill-opacity="0.4"/>
+  </g>
+
+  <!-- objective marker -->
+  <g transform="translate(440 214)">
+    <circle r="7" fill="#3987ff"/>
+    <line x1="7" y1="0" x2="60" y2="0" stroke="#3987ff" stroke-opacity="0.7" stroke-width="2"/>
+  </g>
+  <g transform="translate(440 628)">
+    <circle r="7" fill="#3987ff"/>
+    <line x1="7" y1="0" x2="60" y2="0" stroke="#3987ff" stroke-opacity="0.7" stroke-width="2"/>
+  </g>
+
+  <!-- concentric rings echoing the spatial object -->
+  <g fill="none">
+    <circle cx="1260" cy="400" r="180" stroke="#d7dce4" stroke-opacity="0.5" stroke-width="2"/>
+    <ellipse cx="1260" cy="400" rx="230" ry="80" stroke="#8b93a2" stroke-opacity="0.45" stroke-width="1.4" transform="rotate(-18 1260 400)"/>
+    <circle cx="1260" cy="400" r="250" stroke="#3987ff" stroke-opacity="0.3" stroke-width="1.2" stroke-dasharray="4 10"/>
+    <polygon points="1260,340 1310,392 1288,458 1224,456 1210,388" fill="#2a3040" stroke="#d7dce4" stroke-width="1.8"/>
+  </g>
+  <circle cx="1452" cy="330" r="6" fill="#3987ff"/>
+
+  <g stroke="#a1a9b7" stroke-opacity="0.45" stroke-width="2" fill="none">
+    <path d="M56 56 v22 M56 56 h22"/>
+    <path d="M1544 56 v22 M1544 56 h-22"/>
+    <path d="M56 844 v-22 M56 844 h22"/>
+    <path d="M1544 844 v-22 M1544 844 h-22"/>
+  </g>
+  <text x="76" y="830" fill="#e8eefc" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="30" letter-spacing="10">NUGLAB.</text>
+  <text x="1524" y="830" text-anchor="end" fill="#a1a9b7" font-family="ui-monospace, monospace" font-size="22" letter-spacing="6">RESEARCH · R·01</text>
+</svg>

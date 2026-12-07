@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Market Dependency Analysis — cover art">
+  <defs>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3987ff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#3987ff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="30%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#3987ff" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#3987ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="#15181f"/>
+  <g stroke="#f2f4f7" stroke-opacity="0.04">
+    <line x1="160" y1="0" x2="160" y2="900"/><line x1="400" y1="0" x2="400" y2="900"/>
+    <line x1="640" y1="0" x2="640" y2="900"/><line x1="880" y1="0" x2="880" y2="900"/>
+    <line x1="1120" y1="0" x2="1120" y2="900"/><line x1="1360" y1="0" x2="1360" y2="900"/>
+    <line x1="0" y1="150" x2="1600" y2="150"/><line x1="0" y1="320" x2="1600" y2="320"/>
+    <line x1="0" y1="490" x2="1600" y2="490"/><line x1="0" y1="660" x2="1600" y2="660"/>
+    <line x1="0" y1="830" x2="1600" y2="830"/>
+  </g>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+
+  <!-- axes -->
+  <g stroke="#a1a9b7" stroke-opacity="0.5" stroke-width="1.6">
+    <line x1="140" y1="120" x2="140" y2="740"/>
+    <line x1="140" y1="740" x2="1470" y2="740"/>
+  </g>
+  <g stroke="#a1a9b7" stroke-opacity="0.4" stroke-width="1.4">
+    <line x1="140" y1="620" x2="152" y2="620"/><line x1="140" y1="500" x2="152" y2="500"/>
+    <line x1="140" y1="380" x2="152" y2="380"/><line x1="140" y1="260" x2="152" y2="260"/>
+  </g>
+  <g fill="#a1a9b7" font-family="ui-monospace, monospace" font-size="15" letter-spacing="2" opacity="0.65">
+    <text x="168" y="626">Q1</text><text x="168" y="506">Q2</text>
+    <text x="168" y="386">Q3</text><text x="168" y="266">Q4</text>
+  </g>
+
+  <!-- distribution bars (dependency tests) -->
+  <g fill="#8b93a2" fill-opacity="0.28">
+    <rect x="300" y="646" width="34" height="94"/>
+    <rect x="420" y="592" width="34" height="148"/>
+    <rect x="540" y="620" width="34" height="120"/>
+    <rect x="660" y="556" width="34" height="184"/>
+    <rect x="780" y="610" width="34" height="130"/>
+    <rect x="900" y="588" width="34" height="152"/>
+    <rect x="1020" y="560" width="34" height="180"/>
+    <rect x="1140" y="616" width="34" height="124"/>
+    <rect x="1260" y="590" width="34" height="150"/>
+  </g>
+  <g fill="#3987ff" fill-opacity="0.6">
+    <rect x="660" y="556" width="34" height="4"/>
+    <rect x="1020" y="560" width="34" height="4"/>
+    <rect x="540" y="620" width="34" height="4"/>
+  </g>
+
+  <!-- price path -->
+  <path d="M 220 560 L 320 520 L 380 540 L 460 470 L 540 500 L 620 420 L 700 450 L 780 380 L 860 410 L 940 360 L 1020 390 L 1100 320 L 1180 350 L 1260 300 L 1360 330 L 1450 280"
+        fill="none" stroke="#e8eefc" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 220 560 L 320 520 L 380 540 L 460 470 L 540 500 L 620 420 L 700 450 L 780 380 L 860 410 L 940 360 L 1020 390 L 1100 320 L 1180 350 L 1260 300 L 1360 330 L 1450 280 L 1450 740 L 220 740 Z"
+        fill="url(#area)"/>
+  <g fill="#e8eefc">
+    <circle cx="620" cy="420" r="6"/><circle cx="1100" cy="320" r="6"/>
+  </g>
+  <circle cx="1450" cy="280" r="9" fill="#3987ff"/>
+
+  <!-- regression line -->
+  <line x1="240" y1="600" x2="1420" y2="330" stroke="#3987ff" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="8 8"/>
+
+  <g stroke="#a1a9b7" stroke-opacity="0.45" stroke-width="2" fill="none">
+    <path d="M56 56 v22 M56 56 h22"/>
+    <path d="M1544 56 v22 M1544 56 h-22"/>
+    <path d="M56 844 v-22 M56 844 h22"/>
+    <path d="M1544 844 v-22 M1544 844 h-22"/>
+  </g>
+  <text x="76" y="830" fill="#e8eefc" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="30" letter-spacing="10">NUGLAB.</text>
+  <text x="1524" y="830" text-anchor="end" fill="#a1a9b7" font-family="ui-monospace, monospace" font-size="22" letter-spacing="6">MARKET DEPENDENCY · P·02</text>
+</svg>

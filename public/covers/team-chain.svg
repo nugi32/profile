@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Team Chain — cover art">
+  <defs>
+    <radialGradient id="glow" cx="52%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#3987ff" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#3987ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="#15181f"/>
+  <g stroke="#f2f4f7" stroke-opacity="0.04">
+    <line x1="96" y1="0" x2="96" y2="900"/><line x1="288" y1="0" x2="288" y2="900"/>
+    <line x1="480" y1="0" x2="480" y2="900"/><line x1="672" y1="0" x2="672" y2="900"/>
+    <line x1="864" y1="0" x2="864" y2="900"/><line x1="1056" y1="0" x2="1056" y2="900"/>
+    <line x1="1248" y1="0" x2="1248" y2="900"/><line x1="1440" y1="0" x2="1440" y2="900"/>
+    <line x1="0" y1="96" x2="1600" y2="96"/><line x1="0" y1="288" x2="1600" y2="288"/>
+    <line x1="0" y1="480" x2="1600" y2="480"/><line x1="0" y1="672" x2="1600" y2="672"/>
+    <line x1="0" y1="864" x2="1600" y2="864"/>
+  </g>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+
+  <!-- network edges -->
+  <g stroke="#8b93a2" stroke-opacity="0.45" stroke-width="1.6">
+    <line x1="820" y1="450" x2="560" y2="300"/>
+    <line x1="820" y1="450" x2="1050" y2="280"/>
+    <line x1="820" y1="450" x2="1180" y2="520"/>
+    <line x1="820" y1="450" x2="620" y2="640"/>
+    <line x1="820" y1="450" x2="1000" y2="680"/>
+    <line x1="560" y1="300" x2="1050" y2="280"/>
+    <line x1="1050" y1="280" x2="1180" y2="520"/>
+    <line x1="1180" y1="520" x2="1000" y2="680"/>
+    <line x1="1000" y1="680" x2="620" y2="640"/>
+    <line x1="620" y1="640" x2="560" y2="300"/>
+    <line x1="620" y1="640" x2="1180" y2="520" stroke-dasharray="5 9"/>
+  </g>
+
+  <!-- contract blocks on edges -->
+  <g fill="#2a3040" stroke="#d7dce4" stroke-opacity="0.6" stroke-width="1.6">
+    <rect x="636" y="352" width="34" height="24" rx="3" transform="rotate(-24 653 364)"/>
+    <rect x="920" y="330" width="34" height="24" rx="3" transform="rotate(8 937 342)"/>
+    <rect x="976" y="418" width="34" height="24" rx="3" transform="rotate(24 993 430)"/>
+    <rect x="700" y="530" width="34" height="24" rx="3" transform="rotate(-12 717 542)"/>
+  </g>
+
+  <!-- nodes -->
+  <circle cx="820" cy="450" r="62" fill="#2a3040" stroke="#3987ff" stroke-width="3"/>
+  <circle cx="820" cy="450" r="34" fill="#3987ff" fill-opacity="0.22" stroke="#8fb4ff" stroke-opacity="0.7"/>
+  <circle cx="560" cy="300" r="26" fill="#2a3040" stroke="#d7dce4" stroke-width="2.4"/>
+  <circle cx="1050" cy="280" r="34" fill="#2a3040" stroke="#d7dce4" stroke-width="2.4"/>
+  <circle cx="1180" cy="520" r="24" fill="#2a3040" stroke="#d7dce4" stroke-width="2.4"/>
+  <circle cx="620" cy="640" r="30" fill="#2a3040" stroke="#d7dce4" stroke-width="2.4"/>
+  <circle cx="1000" cy="680" r="22" fill="#2a3040" stroke="#d7dce4" stroke-width="2.4"/>
+
+  <!-- orbit -->
+  <circle cx="820" cy="450" r="330" fill="none" stroke="#3987ff" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 10"/>
+  <circle cx="1150" cy="450" r="7" fill="#e8eefc"/>
+
+  <!-- ticks + captions -->
+  <g stroke="#a1a9b7" stroke-opacity="0.45" stroke-width="2" fill="none">
+    <path d="M56 56 v22 M56 56 h22"/>
+    <path d="M1544 56 v22 M1544 56 h-22"/>
+    <path d="M56 844 v-22 M56 844 h22"/>
+    <path d="M1544 844 v-22 M1544 844 h-22"/>
+  </g>
+  <text x="76" y="830" fill="#e8eefc" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="30" letter-spacing="10">NUGLAB.</text>
+  <text x="1524" y="830" text-anchor="end" fill="#a1a9b7" font-family="ui-monospace, monospace" font-size="22" letter-spacing="6">TEAM CHAIN · P·01</text>
+</svg>

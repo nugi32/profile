@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Algorithmic Trading Systems — cover art">
+  <defs>
+    <radialGradient id="glow" cx="62%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#3987ff" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#3987ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="#15181f"/>
+  <g stroke="#f2f4f7" stroke-opacity="0.04">
+    <line x1="120" y1="0" x2="120" y2="900"/><line x1="340" y1="0" x2="340" y2="900"/>
+    <line x1="560" y1="0" x2="560" y2="900"/><line x1="780" y1="0" x2="780" y2="900"/>
+    <line x1="1000" y1="0" x2="1000" y2="900"/><line x1="1220" y1="0" x2="1220" y2="900"/>
+    <line x1="1440" y1="0" x2="1440" y2="900"/>
+    <line x1="0" y1="140" x2="1600" y2="140"/><line x1="0" y1="340" x2="1600" y2="340"/>
+    <line x1="0" y1="540" x2="1600" y2="540"/><line x1="0" y1="740" x2="1600" y2="740"/>
+  </g>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+
+  <!-- terminal-style strategy blocks -->
+  <g fill="#1b1f27" stroke="#303642" stroke-width="1.6">
+    <rect x="180" y="240" width="300" height="180" rx="4"/>
+    <rect x="510" y="240" width="300" height="180" rx="4"/>
+    <rect x="840" y="240" width="300" height="180" rx="4"/>
+    <rect x="180" y="450" width="300" height="180" rx="4"/>
+    <rect x="510" y="450" width="300" height="180" rx="4"/>
+    <rect x="840" y="450" width="300" height="180" rx="4"/>
+  </g>
+
+  <!-- flow connectors -->
+  <g stroke="#8b93a2" stroke-opacity="0.6" stroke-width="1.6" fill="none">
+    <path d="M480 330 H510"/>
+    <path d="M810 330 H840"/>
+    <path d="M990 420 V450"/>
+    <path d="M660 420 V450"/>
+    <path d="M330 420 V450"/>
+    <path d="M330 540 H510"/>
+    <path d="M660 540 H840" stroke-dasharray="5 7"/>
+  </g>
+
+  <!-- signal / risk / execution labels + mini bars -->
+  <g font-family="ui-monospace, monospace" font-size="16" letter-spacing="3" fill="#a1a9b7">
+    <text x="208" y="282">SIGNAL</text>
+    <text x="538" y="282">RISK</text>
+    <text x="868" y="282">EXECUTION</text>
+    <text x="208" y="492">PARAMS</text>
+    <text x="538" y="492">BACKTEST</text>
+    <text x="868" y="492">EVAL RECORD</text>
+  </g>
+  <g fill="#3987ff" fill-opacity="0.75">
+    <rect x="208" y="360" width="120" height="6" rx="2"/>
+    <rect x="208" y="376" width="180" height="6" rx="2" fill-opacity="0.4"/>
+    <rect x="538" y="360" width="90" height="6" rx="2"/>
+    <rect x="538" y="376" width="150" height="6" rx="2" fill-opacity="0.4"/>
+    <rect x="868" y="360" width="210" height="6" rx="2"/>
+    <rect x="868" y="376" width="120" height="6" rx="2" fill-opacity="0.4"/>
+  </g>
+  <g fill="#e8eefc" fill-opacity="0.7" font-family="ui-monospace, monospace" font-size="14">
+    <text x="208" y="596">if (trend &gt; th) …</text>
+    <text x="538" y="596">run(dataset, split)</text>
+    <text x="868" y="596">report · n=142</text>
+  </g>
+
+  <!-- flow curve -->
+  <path d="M 1180 620 C 1260 560, 1320 660, 1400 580 S 1500 500, 1560 540"
+        fill="none" stroke="#e8eefc" stroke-width="2.6" stroke-opacity="0.8"/>
+  <circle cx="1400" cy="580" r="6" fill="#3987ff"/>
+
+  <g stroke="#a1a9b7" stroke-opacity="0.45" stroke-width="2" fill="none">
+    <path d="M56 56 v22 M56 56 h22"/>
+    <path d="M1544 56 v22 M1544 56 h-22"/>
+    <path d="M56 844 v-22 M56 844 h22"/>
+    <path d="M1544 844 v-22 M1544 844 h-22"/>
+  </g>
+  <text x="76" y="830" fill="#e8eefc" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="30" letter-spacing="10">NUGLAB.</text>
+  <text x="1524" y="830" text-anchor="end" fill="#a1a9b7" font-family="ui-monospace, monospace" font-size="22" letter-spacing="6">ALGORITHMIC TRADING · P·03</text>
+</svg>

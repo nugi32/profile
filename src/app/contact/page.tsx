@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/data/site";
+import { getCmsSocialLinks } from "@/lib/cms";
 import { Pending } from "@/components/ui/Pending";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 
@@ -17,18 +18,19 @@ type ContactRow = {
   mailto?: boolean;
 };
 
-const rows: ContactRow[] = [
-  { label: "Email", href: site.email, mailto: true },
-  { label: "GitHub", href: site.socials.find((s) => s.icon === "github")?.href ?? null },
-  { label: "LinkedIn", href: site.socials.find((s) => s.icon === "linkedin")?.href ?? null },
-];
-
 /**
  * /contact — simple professional contact page.
  * A contact form is deliberately NOT included: it would be fake without a
  * configured backend. Direct channels only, once they are provided.
  */
-export default function ContactPage() {
+export default async function ContactPage() {
+  const socialLinks = await getCmsSocialLinks();
+  const rows: ContactRow[] = socialLinks.map((social) => ({
+    label: social.label,
+    href: social.href,
+    mailto: social.icon === "mail",
+  }));
+
   return (
     <main className="container-x pb-28 pt-32 md:pt-40">
       <div className="grid gap-16 lg:grid-cols-12">
@@ -65,10 +67,14 @@ export default function ContactPage() {
                 {row.href ? (
                   row.mailto ? (
                     <a
-                      href={`mailto:${row.href}`}
+                      href={
+                        row.href.startsWith("mailto:")
+                          ? row.href
+                          : `mailto:${row.href}`
+                      }
                       className="font-mono text-sm tracking-wide text-ink transition-colors hover:text-accent"
                     >
-                      {row.href}
+                      {row.href.replace(/^mailto:/, "")}
                     </a>
                   ) : (
                     <a
@@ -87,18 +93,10 @@ export default function ContactPage() {
             ))}
           </div>
 
-          <div className="mt-8 rounded-[4px] border border-line bg-elevated/50 px-5 py-4">
-            <p className="mono-label">Response Time</p>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
-              Messages are read regularly and answered as soon as the current
-              build allows.
-            </p>
-          </div>
-
           <p className="mono-label mt-8">Prefer browsing first?</p>
           <div className="mt-3 flex flex-col gap-2.5">
             <ArrowLink href="/work">Look through the work</ArrowLink>
-            <ArrowLink href="/research">Read the research</ArrowLink>
+
           </div>
         </div>
       </div>

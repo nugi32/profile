@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { projects } from "@/data/projects";
+import { getProjects } from "@/data/projects";
 import { WorkIndex } from "@/components/sections/WorkIndex";
 
 export const metadata: Metadata = {
@@ -10,7 +10,9 @@ export const metadata: Metadata = {
 };
 
 /** /work — complete project portfolio with filters. */
-export default function WorkPage() {
+export default async function WorkPage() {
+  const projects = await getProjects();
+
   return (
     <main className="container-x pb-28 pt-32 md:pt-40">
       <header className="mb-14">

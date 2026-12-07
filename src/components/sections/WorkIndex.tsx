@@ -73,8 +73,12 @@ export function WorkIndex({ projects }: WorkIndexProps) {
   // The unfiltered view leads with a large featured project.
   const showFeatured =
     filtered.length > 0 && category === "All" && status === "All" && query === "";
-  const featured = showFeatured ? filtered[0] : null;
-  const rest = showFeatured ? filtered.slice(1) : filtered;
+  const featured = showFeatured
+    ? filtered.find((project) => project.featured) ?? filtered[0]
+    : null;
+  const rest = showFeatured
+    ? filtered.filter((project) => project.slug !== featured?.slug)
+    : filtered;
 
   return (
     <div>

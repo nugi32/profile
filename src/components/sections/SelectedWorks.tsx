@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
-import { projects } from "@/data/projects";
+import type { Project } from "@/data/types";
 import { Chip } from "@/components/ui/Chip";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { Pending } from "@/components/ui/Pending";
@@ -37,9 +37,10 @@ const linkVariant: Variants = {
   show: { opacity: 1, transition: { duration: 0.5, ease: EASE } },
 };
 
-export function SelectedWorks() {
+export function SelectedWorks({ projects }: { projects: Project[] }) {
   const reduce = useReducedMotion();
-  const featured = projects.slice(0, 3);
+  const highlighted = projects.filter((project) => project.featured);
+  const featured = (highlighted.length > 0 ? highlighted : projects).slice(0, 3);
 
   return (
     <section className="py-24 md:py-32">

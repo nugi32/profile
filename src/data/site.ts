@@ -1,11 +1,8 @@
-import type { SocialLink } from "./types";
-
 /**
  * Global site configuration.
  *
- * PLACEHOLDER POLICY: contact details and social URLs are `null` until real
- * values are provided. The UI renders clearly identifiable "pending"
- * placeholders — never invented links or addresses.
+ * Site metadata and editorial copy. Contact details and social links are
+ * managed by the CMS rather than stored here.
  * See PLACEHOLDERS.md at the repository root for the full list.
  */
 export const site = {
@@ -24,19 +21,9 @@ export const site = {
 
   nav: [
     { label: "Work", href: "/work" },
-    { label: "Research", href: "/research" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],
-
-  /** Primary contact email. Null until provided. */
-  email: null as string | null,
-
-  socials: [
-    { label: "Email", href: null, icon: "mail" },
-    { label: "GitHub", href: null, icon: "github" },
-    { label: "LinkedIn", href: null, icon: "linkedin" },
-  ] as SocialLink[],
 
   /** Collaboration note shown on the contact page. */
   collaboration:

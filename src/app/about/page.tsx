@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { site } from "@/data/site";
 import { profile } from "@/data/profile";
 import { Chip } from "@/components/ui/Chip";
-import { PendingPanel } from "@/components/ui/PendingPanel";
+import { PendingPanel } from "@/components/ui/Pending";
 import { SocialLinks } from "@/components/layout/SocialLinks";
 import { Reveal } from "@/components/ui/Reveal";
 

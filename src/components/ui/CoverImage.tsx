@@ -77,6 +77,7 @@ export function CoverImage({
           fill
           sizes={sizes}
           priority={priority}
+          unoptimized={/^https?:\/\//i.test(src)}
           className={cn(
             "object-cover",
             zoom && !animated && "transition-transform duration-700 motion-safe:group-hover/frame:scale-[1.03]",

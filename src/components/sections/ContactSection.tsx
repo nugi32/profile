@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { site } from "@/data/site";
+import type { SocialLink } from "@/data/types";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTAButton } from "@/components/ui/CTAButton";
 import { Pending } from "@/components/ui/Pending";
@@ -14,8 +14,9 @@ import { EASE } from "@/lib/motion";
  * as links; missing values render as clearly identifiable pending
  * placeholders.
  */
-export function ContactSection() {
+export function ContactSection({ socialLinks }: { socialLinks: SocialLink[] }) {
   const reduce = useReducedMotion();
+  const email = socialLinks.find((social) => social.icon === "mail")?.href;
 
   // Masked line reveal for each headline segment. `delay` sequences the
   // segments after one another.
@@ -88,20 +89,20 @@ export function ContactSection() {
           {...items}
           className="mx-auto mt-10 flex max-w-2xl flex-wrap items-center justify-center gap-x-8 gap-y-4"
         >
-          {site.email ? (
+          {email ? (
             <motion.a
-              href={`mailto:${site.email}`}
+              href={email.startsWith("mailto:") ? email : `mailto:${email}`}
               {...item}
               className="font-mono text-sm tracking-wide text-muted transition-colors hover:text-accent"
             >
-              {site.email}
+              {email.replace(/^mailto:/, "")}
             </motion.a>
           ) : (
             <motion.span {...item}>
               <Pending label="Email" />
             </motion.span>
           )}
-          {site.socials
+          {socialLinks
             .filter((s) => s.icon !== "mail")
             .map((social) =>
               social.href ? (

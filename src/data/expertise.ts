@@ -30,7 +30,7 @@ export const expertiseAreas: ExpertiseArea[] = [
     description:
       "Exploring market behavior through data: hypothesis-driven experiments, statistical evaluation across historical datasets, and systematic backtesting workflows.",
     glyph: "wave",
-    href: "/research",
+    href: "/work",
   },
   {
     id: "experimental-development",
@@ -39,6 +39,6 @@ export const expertiseAreas: ExpertiseArea[] = [
     description:
       "Prototypes, benchmarks, and unconventional ideas — small systems built to learn something specific, documented whether they succeed or fail.",
     glyph: "flask",
-    href: "/research",
+    href: "/work",
   },
 ];

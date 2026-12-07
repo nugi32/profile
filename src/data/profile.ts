@@ -68,5 +68,5 @@ export const profile = {
   achievements: [] as string[],
 
   /** Optional portrait. Null = the UI shows a clearly marked optional slot. */
-  portrait: null as string | null,
+  portrait: "/profile.avif" as string | null,
 } as const;

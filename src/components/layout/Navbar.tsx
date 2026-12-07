@@ -104,11 +104,11 @@ export function Navbar() {
         initial={false}
         animate={
           menuOpen
-            ? { opacity: 1, y: 0 }
-            : { opacity: 0, y: -8, pointerEvents: "none" }
+            ? { opacity: 1, y: 0, height: "auto", pointerEvents: "auto" }
+            : { opacity: 0, y: -8, height: 0, pointerEvents: "none" }
         }
         transition={reduce ? { duration: 0 } : { duration: 0.22, ease: "easeOut" }}
-        className="md:hidden"
+        className="overflow-hidden md:hidden"
       >
         <div className="container-x flex flex-col gap-1 border-t border-line pb-6 pt-3">
           {site.nav.map((item, i) => (

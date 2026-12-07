@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { projects, getProject } from "@/data/projects";
+import { getProjects } from "@/data/projects";
 import type { Project } from "@/data/types";
 import { CoverImage } from "@/components/ui/CoverImage";
 import { Chip } from "@/components/ui/Chip";
@@ -12,14 +12,10 @@ import { ArrowLink } from "@/components/ui/ArrowLink";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
-/** Pre-render every project case study. */
-export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
-}
-
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProject(slug);
+  const projects = await getProjects();
+  const project = projects.find((entry) => entry.slug === slug);
   if (!project) return { title: "Project Not Found" };
   return {
     title: project.title,
@@ -101,7 +97,13 @@ function DetailRows({
 }
 
 /** Related projects block (up to two others). */
-function RelatedProjects({ current }: { current: Project }) {
+function RelatedProjects({
+  current,
+  projects,
+}: {
+  current: Project;
+  projects: Project[];
+}) {
   const related = projects.filter((p) => p.slug !== current.slug).slice(0, 2);
   return (
     <section className="mt-20 md:mt-24">
@@ -138,7 +140,8 @@ function RelatedProjects({ current }: { current: Project }) {
 /** /work/[slug] — professional engineering case study in editorial form. */
 export default async function ProjectPage({ params }: PageProps) {
   const { slug } = await params;
-  const project = getProject(slug);
+  const projects = await getProjects();
+  const project = projects.find((entry) => entry.slug === slug);
   if (!project) notFound();
 
   return (
@@ -238,7 +241,7 @@ export default async function ProjectPage({ params }: PageProps) {
         </div>
       </CaseSection>
 
-      <RelatedProjects current={project} />
+      <RelatedProjects current={project} projects={projects} />
     </main>
   );
 }

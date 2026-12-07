@@ -20,8 +20,18 @@ npm run start    # serve the production build
 npm run lint     # ESLint (next/core-web-vitals + next/typescript)
 ```
 
-No environment variables are required. Fonts are fetched by `next/font`
-at build time, so the first build needs an internet connection.
+Set the CMS API base URL before starting the site:
+
+```bash
+cp .env.example .env.local
+```
+
+Update `CMS_API_URL` in `.env.local` to the CMS host or its REST API base. The
+site requests `GET /api/projects` and `GET /api/socialLinks` and revalidates CMS responses every 60 seconds. Fonts are fetched
+by `next/font` at build time, so the first build needs an internet connection.
+If the CMS has JWT protection enabled, set `CMS_API_TOKEN` to a valid API
+client token; the fetcher sends it as a Bearer token. Empty collections and
+empty responses are treated as `[]`.
 
 ## Stack
 
@@ -45,9 +55,7 @@ src/
 │   ├── template.tsx        # Page-enter transition
 │   ├── page.tsx            # Homepage (6-section editorial journey)
 │   ├── work/page.tsx       # Project index (filters + search)
-│   ├── work/[slug]/        # Project case study (statically generated)
-│   ├── research/page.tsx   # Research index
-│   ├── research/[slug]/    # Research article (block renderer)
+│   ├── work/[slug]/        # CMS-backed project case study
 │   ├── about/page.tsx      # Personal profile
 │   ├── contact/page.tsx    # Contact channels
 │   ├── not-found.tsx       # Editorial 404
@@ -55,25 +63,33 @@ src/
 │   └── globals.css         # Design tokens (light/dark), composite utilities
 ├── components/
 │   ├── layout/             # Navbar, MobileMenu (in Navbar), ThemeToggle, Footer, PageTransition, ThemeProvider, SocialLinks
-│   ├── sections/           # Hero, SelectedWorks, ExpertiseSection, ResearchSection, AboutSection, ContactSection, ProjectCard, ResearchCard, WorkIndex
+│   ├── sections/           # Hero, SelectedWorks, ExpertiseSection, AboutSection, ContactSection, ProjectCard, WorkIndex
 │   ├── three/              # SpatialCanvas (WebGL host), SpatialObject (scene), SpatialFallback (static SVG)
 │   └── ui/                 # Reveal, SectionHeading, CTAButton, ArrowLink, Chip, StatusBadge, Pending, CoverImage
 ├── data/                   # ← EDIT CONTENT HERE
-│   ├── site.ts             # Name, domain, nav, socials, email, collaboration note
+│   ├── site.ts             # Name, domain, nav, collaboration note
 │   ├── profile.ts          # Nugi: identities, intro, philosophy, skills, experience…
-│   ├── projects.ts         # Project case studies (typed)
-│   ├── research.ts         # Research entries (typed, block-based content)
+│   ├── projects.ts         # Typed CMS project accessors
 │   ├── expertise.ts        # Areas of exploration
 │   └── types.ts            # Shared content types
-└── lib/                    # cn(), motion primitives, EASE curve
+└── lib/                    # CMS fetching, cn(), motion primitives, EASE curve
 ```
 
 ## Content editing
 
-All content lives in `src/data/*` as structured TypeScript — no CMS, no
-hardcoding inside components. Adding a project or research entry is one
-object in the corresponding file; routes, sitemap, and metadata generate
-automatically.
+Projects and social links are fetched from the CMS. The project collection
+uses the `projects` schema and social channels use `socialLinks`. In project
+textarea fields, put one item per line; use `Title | detail` for decisions
+and challenges, and `Label | URL` for links. `technologies` accepts
+comma-separated or newline-separated values.
+
+Research and profile content still live in `src/data/*`; the supplied CMS
+schema does not include those collections. Routes, project metadata, and the
+sitemap use fetched project data.
+
+The `/research` routes and related components are temporarily disabled.
+Their source content is retained as `.md` files so Next.js does not register
+them as routes or compile them.
 
 Fields typed `string | null` mean "not provided yet": the UI hides them or
 shows a dashed `PENDING` placeholder instead of inventing data. See
@@ -99,9 +115,8 @@ shows a dashed `PENDING` placeholder instead of inventing data. See
 1. `npm run build` — production build passes (this also runs the TypeScript
    compiler and lint-relevant checks).
 2. `npm run lint`.
-3. Browse `/`, `/work`, `/work/team-chain`, `/research`,
-   `/research/format-reference-entry`, `/about`, `/contact`, and a bogus URL
-   for the 404.
+3. Browse `/`, `/work`, `/work/team-chain`, `/about`, `/contact`, and a bogus
+   URL for the 404. `/research` is temporarily disabled.
 4. Toggle light/dark; reload — the choice persists and follows system
    preference on first visit.
 5. Check mobile widths (375–768px): hero stacks, filters wrap, no horizontal

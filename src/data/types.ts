@@ -17,7 +17,7 @@ export type SocialLink = {
   label: string;
   href: string | null;
   /** Lucide icon name rendered by the consumer. */
-  icon: "mail" | "github" | "linkedin";
+  icon: "mail" | "github" | "linkedin" | "instagram";
 };
 
 export interface Project {
@@ -31,7 +31,7 @@ export interface Project {
   /** Year (or start year). Null when unknown — hidden in the UI. */
   year: number | null;
   technologies: string[];
-  /** Path to the cover image under /public. */
+  /** Local path or absolute URL for the cover image. */
   cover: string;
   /** True for the flagship project shown larger on index pages. */
   featured?: boolean;

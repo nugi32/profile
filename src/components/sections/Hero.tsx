@@ -7,6 +7,9 @@ import { CTAButton } from "@/components/ui/CTAButton";
 import { SpatialFallback } from "@/components/three/SpatialFallback";
 import { profile } from "@/data/profile";
 import type { SpatialCanvasProps } from "@/components/three/SpatialCanvasProps";
+// import ChristmasTree from "./ChristmasTree";
+// import FloatingFragments from "./FloatingFragments";
+import SoftTerminalScene from "./SoftTerminalScene";
 
 /**
  * Homepage hero. Split composition: editorial type block on the left,
@@ -113,28 +116,22 @@ export function Hero() {
           </motion.ul>
         </motion.div>
 
-        {/* Right — NUGLAB Spatial Object (frameless: blends with the page) */}
-        <motion.div style={{ y: objectY }} className="relative lg:col-span-5">
-          {/* Substantial, borderless composition. The canvas is transparent
-              and its content is centered, so nudging the box toward the
-              gap lets the sculpture breathe into the negative space between
-              the columns without ever covering the headline or CTAs. */}
-          <div className="relative mx-auto aspect-[1/1] w-full max-w-[600px] lg:-ml-10 xl:-ml-16">
-            {/* Soft atmospheric glow behind the object */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(closest-side,var(--accent-soft),transparent)] blur-2xl"
-            />
-            {CanvasComponent ? (
-              <CanvasComponent quality={quality} />
-            ) : (
-              <SpatialFallback />
-            )}
+        {/* Right — NUGLAB Soft Terminal Environment */}
+        <motion.div
+          style={{ y: objectY }}
+          className="relative lg:col-span-5"
+        >
+          <div className="relative mx-auto aspect-square w-full max-w-[600px] lg:-ml-10 xl:-ml-16">
+            <SoftTerminalScene />
           </div>
+
           <p className="mono-label mt-4 text-center lg:text-right">
-            N-01 / SPATIAL OBJECT
+            N-01 / SYSTEM ENVIRONMENT
           </p>
         </motion.div>
+
+
+
       </div>
     </section>
   );

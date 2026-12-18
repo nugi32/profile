@@ -57,13 +57,6 @@ export const metadata: Metadata = {
     title: "NUGLAB — Independent Technology Practice",
     description: site.description,
   },
-  icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "48x48" },
-      { url: "/icon.svg", type: "image/svg+xml" },
-    ],
-    apple: "/apple-touch-icon.png",
-  },
   robots: { index: true, follow: true },
 };
 

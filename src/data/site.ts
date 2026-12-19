@@ -7,7 +7,7 @@
  */
 export const site = {
   name: "NUGLAB",
-  domain: "https://nuglab.my.id",
+  domain: "https://www.nuglab.my.id",
   tagline: "Ideas into systems. Experiments into engineering.",
   /** Brand statement (v2.0 positioning). */
   statement:
